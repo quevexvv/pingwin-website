@@ -16,7 +16,7 @@ export const members: readonly Member[] = [
     id: "vadim",
     name: "Вадим Воронин",
     group: "8K51T",
-    role: "Отвечает за карточки, навыки и данные участников, а также за Docker и публикацию сайта.",
+    role: "Отвечает за карточки, навыки и данные участников, оформление репозитория, Docker, CI/CD и публикацию сайта.",
     avatarSrc: "/images/members/vadim.jpg",
     skills: ["Python", "TypeScript", "Docker", "GitHub Actions", "Git"],
     contact: [
