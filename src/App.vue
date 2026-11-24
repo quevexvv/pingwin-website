@@ -2,6 +2,8 @@
 import SiteHeader from './components/site/SiteHeader.vue'
 import AboutSection from './components/site/AboutSection.vue'
 import SiteFooter from './components/site/SiteFooter.vue'
+import TeamSection from './components/team/TeamSection.vue'
+import SkillsSection from './components/team/SkillsSection.vue'
 </script>
 
 <template>
@@ -9,6 +11,8 @@ import SiteFooter from './components/site/SiteFooter.vue'
 
   <main>
     <AboutSection />
+    <TeamSection />
+    <SkillsSection />
   </main>
 
   <SiteFooter />
