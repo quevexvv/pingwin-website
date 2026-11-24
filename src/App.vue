@@ -5,6 +5,7 @@ import SiteFooter from './components/site/SiteFooter.vue'
 import TeamSection from './components/team/TeamSection.vue'
 import SkillsSection from './components/team/SkillsSection.vue'
 import HeroSection from './components/site/HeroSection.vue'
+import MottoSection from './components/site/MottoSection.vue'
 </script>
 
 <template>
@@ -12,6 +13,7 @@ import HeroSection from './components/site/HeroSection.vue'
 
   <main>
     <HeroSection />
+    <MottoSection />
     <AboutSection />
     <TeamSection />
     <SkillsSection />
