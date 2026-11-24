@@ -1,6 +1,12 @@
+<script setup lang="ts">
+import SiteHeader from './components/site/SiteHeader.vue'
+import AboutSection from './components/site/AboutSection.vue'
+</script>
+
 <template>
+  <SiteHeader />
+
   <main>
-    <h1>PingWin</h1>
-    <p>Команда хакатона «Волга.ТОП»</p>
+    <AboutSection />
   </main>
 </template>
