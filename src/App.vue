@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SiteHeader from './components/site/SiteHeader.vue'
 import AboutSection from './components/site/AboutSection.vue'
+import SiteFooter from './components/site/SiteFooter.vue'
 </script>
 
 <template>
@@ -9,4 +10,6 @@ import AboutSection from './components/site/AboutSection.vue'
   <main>
     <AboutSection />
   </main>
+
+  <SiteFooter />
 </template>
