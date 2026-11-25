@@ -1,9 +1,5 @@
 <script setup lang="ts">
-const tools = [
-  { category: 'Язык', name: 'TypeScript' },
-  { category: 'Фреймворк', name: 'Vue' },
-  { category: 'Инструменты', name: 'Git и GitVerse' },
-]
+import { tools } from "../../data/tools";
 </script>
 
 <template>
@@ -16,7 +12,7 @@ const tools = [
       alt=""
       width="410"
       height="575"
-    >
+    />
 
     <dl class="skills__list">
       <div v-for="tool in tools" :key="tool.name" class="skills__item">
