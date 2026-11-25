@@ -1,3 +1,35 @@
+<script setup lang="ts">
+import { nextTick, ref } from 'vue'
+import { members } from '../../data/members'
+import { personalProjects } from '../../data/projects'
+
+type PersonalProject = (typeof personalProjects)[number]
+
+const memberNames = new Map(members.map(member => [member.id, member.name]))
+const selectedProject = ref<PersonalProject | null>(null)
+const projectPanel = ref<HTMLElement | null>(null)
+let projectButton: HTMLButtonElement | null = null
+
+function closeProject() {
+  if (!selectedProject.value) return
+
+  selectedProject.value = null
+  projectButton?.focus()
+}
+
+async function toggleProject(project: PersonalProject, event: MouseEvent) {
+  if (selectedProject.value?.id === project.id) {
+    closeProject()
+    return
+  }
+
+  projectButton = event.currentTarget as HTMLButtonElement
+  selectedProject.value = project
+  await nextTick()
+  projectPanel.value?.focus()
+}
+</script>
+
 <template>
   <section id="projects" class="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Проекты</h2>
@@ -46,6 +78,69 @@
         </ul>
       </div>
     </article>
+
+    <section
+      class="personal-projects"
+      aria-labelledby="personal-projects-title"
+      @keydown.esc="closeProject"
+    >
+      <h3 id="personal-projects-title">Личные проекты</h3>
+
+      <div class="personal-projects__grid">
+        <button
+          v-for="project in personalProjects"
+          :id="project.id"
+          :key="project.id"
+          type="button"
+          :class="['personal-project', 'personal-project--' + project.tone]"
+          :aria-expanded="selectedProject?.id === project.id"
+          aria-controls="personal-project-panel"
+          @click="toggleProject(project, $event)"
+        >
+          <span class="personal-project__cover" aria-hidden="true">
+            <span class="personal-project__preview"></span>
+          </span>
+
+          <span class="personal-project__text">
+            <strong>{{ project.title }}</strong>
+            <span>{{ memberNames.get(project.memberId) }}</span>
+          </span>
+
+          <span class="personal-project__action">
+            {{ selectedProject?.id === project.id ? 'Свернуть' : 'Подробнее' }}
+            <span aria-hidden="true">{{ selectedProject?.id === project.id ? '↑' : '↓' }}</span>
+          </span>
+        </button>
+      </div>
+
+      <div id="personal-project-panel">
+        <Transition name="project-reveal">
+          <div v-if="selectedProject" class="project-reveal">
+            <div class="project-reveal__inner">
+              <section
+                ref="projectPanel"
+                :class="['project-panel', 'personal-project--' + selectedProject.tone]"
+                aria-labelledby="selected-project-title"
+                tabindex="-1"
+              >
+                <header class="project-panel__header">
+                  <div>
+                    <h4 id="selected-project-title">{{ selectedProject.title }}</h4>
+                    <p>{{ memberNames.get(selectedProject.memberId) }}</p>
+                  </div>
+
+                  <button type="button" @click="closeProject">Свернуть ↑</button>
+                </header>
+
+                <div class="project-panel__body">
+                  <p>Описание проекта появится позже.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+        </Transition>
+      </div>
+    </section>
   </section>
 </template>
 
@@ -151,9 +246,188 @@
   list-style: none;
 }
 
+.personal-projects {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #cfd7c5;
+}
+
+.personal-projects h3 {
+  margin-bottom: 1.5rem;
+}
+
+.personal-projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.personal-project--blue {
+  --cover: #acddd3;
+  --panel: #eaf5f3;
+  --accent: #477e73;
+  --panel-border: #91c5ba;
+}
+
+.personal-project--pink {
+  --cover: #ffdec7;
+  --panel: #fff2e9;
+  --accent: #a06452;
+  --panel-border: #e5b6a3;
+}
+
+.personal-project--green {
+  --cover: #bbdc83;
+  --panel: #f1f7e5;
+  --accent: #5e7c41;
+  --panel-border: #afc892;
+}
+
+.personal-project {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 15.5rem;
+  padding: 0.75rem;
+  border: 1px solid #cfd7c5;
+  border-radius: 0.75rem;
+  background: #fcfbee;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.personal-project[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.personal-project__cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3.7 / 1;
+  border-radius: 0.75rem;
+  background: var(--cover);
+}
+
+.personal-project__preview {
+  width: 63%;
+  height: 62%;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.4rem;
+  background:
+    radial-gradient(circle, #ffb17d 2px, transparent 2.5px) 0.4rem 0.25rem / 0.5rem 0.5rem no-repeat,
+    radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0.95rem 0.25rem / 0.5rem 0.5rem no-repeat,
+    linear-gradient(#cfd7c5, #cfd7c5) 0 28% / 100% 1px no-repeat,
+    #fcfbee;
+}
+
+.personal-project__text {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+
+.personal-project__text > span {
+  font-size: 0.875rem;
+}
+
+.personal-project__action {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.25rem 0.15rem;
+  border-top: 1px solid #cfd7c5;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.project-reveal__inner {
+  min-height: 0;
+}
+
+.project-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.project-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 7rem;
+}
+
+.project-panel__header h4 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.project-panel__header p,
+.project-panel__body p {
+  margin: 0;
+}
+
+.project-panel__header button {
+  min-width: 9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.5rem;
+  background: var(--cover);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.project-panel__body {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-reveal-enter-active,
+  .project-reveal-leave-active {
+    transition:
+      grid-template-rows 200ms cubic-bezier(0.33, 1, 0.68, 1),
+      opacity 200ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .project-reveal-enter-active > .project-reveal__inner,
+  .project-reveal-leave-active > .project-reveal__inner {
+    overflow: hidden;
+  }
+
+  .project-reveal-enter-from,
+  .project-reveal-leave-to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
 @media (max-width: 700px) {
-  .project-card__intro {
+  .project-card__intro,
+  .personal-projects__grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-panel__header {
+    min-height: 0;
   }
 }
 </style>
