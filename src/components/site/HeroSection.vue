@@ -5,6 +5,7 @@
       <p class="hero__label">Команда хакатона</p>
       <h1 id="hero-title">PingWin</h1>
       <p>Учимся на программе ТОП ИТ в ТПУ.<br>Делаем проекты вместе.</p>
+      <a class="hero__link hero__link--projects" href="#projects">Смотреть проекты →</a>
       <a class="hero__link" href="#members">Участники ↓</a>
     </div>
 
@@ -75,6 +76,13 @@
 .hero__illustration img {
   width: 65%;
   height: auto;
+}
+.hero__link--projects {
+  margin-inline-end: 0.75rem;
+  border-color: #ffb17d;
+  background: #ffb17d;
+  color: #102a23;
+  text-decoration: none;
 }
 
 @media (max-width: 640px) {

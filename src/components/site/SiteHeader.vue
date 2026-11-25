@@ -12,6 +12,15 @@
         Главная
       </a>
 
+      <a href="#projects">
+        <span class="site-dock__icon site-dock__icon--projects" aria-hidden="true">
+          <svg viewBox="0 0 30 30" width="16" height="16">
+            <path d="M2 6L12 6L16 10L26 10C28 10 29 11 29 13L29 24C29 26 28 27 26 27L4 27C2 27 1 26 1 24L1 10C1 7.33 1.33 6 2 6Z" />
+          </svg>
+        </span>
+        Проекты
+      </a>
+
       <a href="#members">
         <span class="site-dock__icon site-dock__icon--team" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="16" height="16">
@@ -90,5 +99,9 @@
   width: 1rem;
   height: 1rem;
   fill: currentColor;
+}
+
+.site-dock__icon--projects {
+  background: #acddd3;
 }
 </style>

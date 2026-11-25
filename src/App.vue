@@ -6,6 +6,7 @@ import TeamSection from './components/team/TeamSection.vue'
 import SkillsSection from './components/team/SkillsSection.vue'
 import HeroSection from './components/site/HeroSection.vue'
 import MottoSection from './components/site/MottoSection.vue'
+import ProjectsSection from './components/site/ProjectsSection.vue'
 </script>
 
 <template>
@@ -17,6 +18,7 @@ import MottoSection from './components/site/MottoSection.vue'
     <AboutSection />
     <TeamSection />
     <SkillsSection />
+    <ProjectsSection />
   </main>
 
   <SiteFooter />
