@@ -71,6 +71,15 @@ async function toggleProfile(member: Member, event: MouseEvent) {
               </div>
 
               <img :src="selectedMember.profileSrc" alt="" width="818" height="730">
+              <section class="member-profile__projects" aria-labelledby="member-projects-title">
+                <h4 id="member-projects-title">Мои проекты</h4>
+
+                <a class="member-profile__project" href="#pingwin-project">
+                  <img src="/images/projects/pingwin-project-cover.png" alt="" width="688" height="264">
+                  <strong>Сайт PingWin</strong>
+                  <span>Общий проект команды ↗</span>
+                </a>
+              </section>
             </section>
           </div>
         </div>
@@ -219,5 +228,31 @@ async function toggleProfile(member: Member, event: MouseEvent) {
     grid-template-rows: 0fr;
     opacity: 0;
   }
+}
+.member-profile__projects {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid #d1dac6;
+}
+
+.member-profile__projects h4 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.member-profile__project {
+  display: grid;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: min(100%, 20rem);
+  padding: 0.75rem;
+  border: 1px solid #d1dac6;
+  border-radius: 0.75rem;
+  background: #fff;
+  text-decoration: none;
+}
+
+.member-profile__project:hover strong {
+  text-decoration: underline;
 }
 </style>

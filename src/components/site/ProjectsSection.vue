@@ -3,7 +3,7 @@
     <h2 id="projects-title">Проекты</h2>
     <h3>Общие проекты</h3>
 
-    <article class="project-card">
+    <article id="pingwin-project" class="project-card">
       <div class="project-card__intro">
         <div>
           <h4>Сайт PingWin</h4>
