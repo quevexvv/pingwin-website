@@ -77,7 +77,7 @@ async function toggleProfile(member: Member, event: MouseEvent) {
                 <a class="member-profile__project" href="#pingwin-project">
                   <img src="/images/projects/pingwin-project-cover.png" alt="" width="688" height="264">
                   <strong>Сайт PingWin</strong>
-                  <span>Общий проект команды ↗</span>
+                  <span>Открыть проект →</span>
                 </a>
               </section>
             </section>
@@ -254,5 +254,14 @@ async function toggleProfile(member: Member, event: MouseEvent) {
 
 .member-profile__project:hover strong {
   text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .member-profile__project {
+    transition: transform 160ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .member-profile__project:hover {
+    transform: scale(1.035);
+  }
 }
 </style>
