@@ -11,34 +11,44 @@
 
 <style scoped>
 .motto {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(56px, 9vw, 100px);
-  align-items: center;
-  gap: 1rem;
-  margin-block: 1.5rem;
-  padding: 1rem;
-  border: 1px solid #e9deca;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 8.75rem;
+  margin-block: 2.5rem 3rem;
+  padding: 1.25rem clamp(5rem, 13vw, 10rem) 1.5rem 1.5rem;
+  border: 1px solid #d1dac6;
   border-radius: 0.75rem;
   background: #fcf4e6;
-  color: #123d32;
+  color: #112d25;
   font-family: system-ui, sans-serif;
 }
 
 .motto h2 {
-  margin: 0 0 0.5rem;
-  font-size: 0.75rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   text-transform: uppercase;
 }
 
 .motto p {
   margin: 0;
-  font-size: clamp(1rem, 2.4vw, 1.5rem);
-  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 .motto img {
-  display: block;
-  width: 100%;
+  position: absolute;
+  top: -2.5rem;
+  right: 1.5rem;
+  width: clamp(4rem, 8vw, 6.5rem);
   height: auto;
+}
+
+@media (max-width: 700px) {
+  .motto img {
+    top: -1.25rem;
+    right: 0.75rem;
+  }
 }
 </style>

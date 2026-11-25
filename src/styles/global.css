@@ -1,3 +1,8 @@
 body {
-  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    background-color: #fcfdfb;
+    background-image:
+        linear-gradient(#dfe7dc 1px, transparent 1px),
+        linear-gradient(90deg, #dfe7dc 1px, transparent 1px);
+    background-size: 24px 24px;
 }
