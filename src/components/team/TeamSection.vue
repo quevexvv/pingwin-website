@@ -30,20 +30,12 @@ async function toggleProfile(member: Member, event: MouseEvent) {
     <h2 id="team-title">Команда</h2>
 
     <ul class="team-list" role="list">
-      <li
-        v-for="member in members"
-        :key="member.id"
-        :class="{ 'team-list__selected': selectedMember?.id === member.id }"
-      >
+      <li v-for="member in members" :key="member.id"
+        :class="{ 'team-list__selected': selectedMember?.id === member.id }">
         <MemberCard :member="member">
           <template #actions>
-            <button
-              type="button"
-              class="profile-trigger"
-              aria-controls="member-profile"
-              :aria-expanded="selectedMember?.id === member.id"
-              @click="toggleProfile(member, $event)"
-            >
+            <button type="button" class="profile-trigger" aria-controls="member-profile"
+              :aria-expanded="selectedMember?.id === member.id" @click="toggleProfile(member, $event)">
               {{ selectedMember?.id === member.id ? 'Свернуть профиль' : 'Открыть профиль' }}
               <span aria-hidden="true">{{ selectedMember?.id === member.id ? '↑' : '↓' }}</span>
             </button>
@@ -52,42 +44,38 @@ async function toggleProfile(member: Member, event: MouseEvent) {
       </li>
     </ul>
 
-    <section
-      v-show="selectedMember"
-      id="member-profile"
-      ref="profilePanel"
-      class="member-profile"
-      aria-label="Профиль участника"
-      tabindex="-1"
-      @keydown.esc="closeProfile"
-    >
-      <template v-if="selectedMember">
-        <div class="member-profile__text">
-          <div class="member-profile__top">
-            <span>ТОП ИТ / ТПУ</span>
-            <button type="button" @click="closeProfile">Свернуть ×</button>
-          </div>
+    <div id="member-profile">
+      <Transition name="profile">
+        <div v-if="selectedMember" class="profile-reveal">
+          <div class="profile-reveal__inner">
+            <section ref="profilePanel" class="member-profile" aria-label="Профиль участника" tabindex="-1"
+              @keydown.esc="closeProfile">
+              <div class="member-profile__text">
+                <div class="member-profile__top">
+                  <span>ТОП ИТ / ТПУ</span>
+                  <button type="button" @click="closeProfile">Свернуть ×</button>
+                </div>
 
-          <h3>{{ selectedMember.name }}</h3>
-          <p>Группа {{ selectedMember.group }}</p>
-          <p>{{ selectedMember.role }}</p>
+                <h3>{{ selectedMember.name }}</h3>
+                <p>Группа {{ selectedMember.group }}</p>
+                <p>{{ selectedMember.role }}</p>
 
-          <h4>Навыки</h4>
-          <p>{{ selectedMember.skills.join(' · ') }}</p>
+                <h4>Навыки</h4>
+                <p>{{ selectedMember.skills.join(' · ') }}</p>
 
-          <h4>Контакты</h4>
-          <div class="member-profile__links">
-            <a
-              v-for="contact in selectedMember.contact"
-              :key="contact.href"
-              :href="contact.href"
-            >{{ contact.label }}</a>
+                <h4>Контакты</h4>
+                <div class="member-profile__links">
+                  <a v-for="contact in selectedMember.contact" :key="contact.href" :href="contact.href">{{ contact.label
+                  }}</a>
+                </div>
+              </div>
+
+              <img :src="selectedMember.profileSrc" alt="" width="818" height="730">
+            </section>
           </div>
         </div>
-
-        <img :src="selectedMember.profileSrc" alt="" width="818" height="730">
-      </template>
-    </section>
+      </Transition>
+    </div>
   </section>
 </template>
 
@@ -113,7 +101,7 @@ async function toggleProfile(member: Member, event: MouseEvent) {
   list-style: none;
 }
 
-.team-list > li {
+.team-list>li {
   display: grid;
   min-inline-size: 0;
 }
@@ -200,6 +188,36 @@ async function toggleProfile(member: Member, event: MouseEvent) {
 @media (max-width: 700px) {
   .member-profile {
     grid-template-columns: 1fr;
+  }
+}
+
+.profile-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.profile-reveal__inner {
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .profile-enter-active,
+  .profile-leave-active {
+    transition:
+      grid-template-rows 200ms cubic-bezier(0.33, 1, 0.68, 1),
+      opacity 200ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .profile-enter-active>.profile-reveal__inner,
+  .profile-leave-active>.profile-reveal__inner {
+    overflow: hidden;
+  }
+
+  .profile-enter-from,
+  .profile-leave-to {
+    grid-template-rows: 0fr;
+    opacity: 0;
   }
 }
 </style>
