@@ -112,6 +112,7 @@ async function toggleProfile(member: Member, event: MouseEvent) {
 
 .team-list>li {
   display: grid;
+  grid-template-rows: max-content 1fr;
   min-inline-size: 0;
 }
 
