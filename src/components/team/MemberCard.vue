@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import type { Member } from "../../data/members";
+import type { Member } from '../../data/members'
 
-const props = defineProps<{ member: Member }>();
+defineProps<{ member: Member }>()
 </script>
 
 <template>
   <article class="member-card">
-    <header class="member-card__header">
-      <img
-        class="member-card__avatar"
-        :src="props.member.avatarSrc"
-        :alt="props.member.name"
-        width="72"
-        height="72"
-      />
-      <div class="member-card__identity">
-        <h3>{{ props.member.name }}</h3>
-        <p>{{ props.member.group }}</p>
-      </div>
-    </header>
-    <p class="member-card__role">{{ props.member.role }}</p>
+    <img
+      class="member-card__cover"
+      :src="member.avatarSrc"
+      alt=""
+      width="696"
+      height="292"
+    >
 
-    <ul class="member-card__skills" role="list" aria-label="Навыки">
-      <li v-for="skill in props.member.skills" :key="skill">{{ skill }}</li>
+    <header>
+      <h3>{{ member.name }}</h3>
+      <p class="member-card__group">{{ member.group }}</p>
+    </header>
+
+    <p class="member-card__role">{{ member.role }}</p>
+
+    <ul class="member-card__skills" aria-label="Навыки">
+      <li v-for="skill in member.skills" :key="skill">{{ skill }}</li>
     </ul>
 
-    <ul class="member-card__contacts" role="list" aria-label="Контакты">
-      <li v-for="contact in props.member.contact" :key="contact.href">
+    <ul class="member-card__contacts" aria-label="Контакты">
+      <li v-for="contact in member.contact" :key="contact.href">
         <a :href="contact.href">{{ contact.label }}</a>
       </li>
     </ul>
@@ -34,45 +34,61 @@ const props = defineProps<{ member: Member }>();
 </template>
 
 <style scoped>
-/* TODO: Наследоваться от глобальных стилей. */
 .member-card {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #d1dac6;
+  border-radius: 0.9rem;
+  background: #fcfbee;
+  color: #102a23;
 }
 
-.member-card__header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.75rem;
+.member-card__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
 }
 
-.member-card__avatar {
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
-  object-fit: cover;
+.member-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
 }
 
-.member-card__identity > h3,
-.member-card__identity > p,
+.member-card__group,
 .member-card__role {
   margin: 0;
+  line-height: 1.5;
 }
 
 .member-card__skills,
 .member-card__contacts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem 0.75rem;
+  gap: 0.4rem 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.member-card__skills li {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  background: #e7eee0;
+}
+
 .member-card__contacts {
-  margin-block-start: auto;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d1dac6;
+}
+
+.member-card__contacts a {
+  color: inherit;
+  text-underline-offset: 0.18em;
 }
 </style>
