@@ -1,6 +1,28 @@
 <script setup lang="ts">
-import { members } from '../../data/members'
+import { nextTick, ref } from 'vue'
+import { members, type Member } from '../../data/members'
 import MemberCard from './MemberCard.vue'
+
+const selectedMember = ref<Member | null>(null)
+const profilePanel = ref<HTMLElement | null>(null)
+let triggerButton: HTMLButtonElement | null = null
+
+function closeProfile() {
+  selectedMember.value = null
+  triggerButton?.focus()
+}
+
+async function toggleProfile(member: Member, event: MouseEvent) {
+  if (selectedMember.value?.id === member.id) {
+    closeProfile()
+    return
+  }
+
+  triggerButton = event.currentTarget as HTMLButtonElement
+  selectedMember.value = member
+  await nextTick()
+  profilePanel.value?.focus()
+}
 </script>
 
 <template>
@@ -8,10 +30,64 @@ import MemberCard from './MemberCard.vue'
     <h2 id="team-title">Команда</h2>
 
     <ul class="team-list" role="list">
-      <li v-for="member in members" :key="member.id">
-        <MemberCard :member="member" />
+      <li
+        v-for="member in members"
+        :key="member.id"
+        :class="{ 'team-list__selected': selectedMember?.id === member.id }"
+      >
+        <MemberCard :member="member">
+          <template #actions>
+            <button
+              type="button"
+              class="profile-trigger"
+              aria-controls="member-profile"
+              :aria-expanded="selectedMember?.id === member.id"
+              @click="toggleProfile(member, $event)"
+            >
+              {{ selectedMember?.id === member.id ? 'Свернуть профиль' : 'Открыть профиль' }}
+              <span aria-hidden="true">{{ selectedMember?.id === member.id ? '↑' : '↓' }}</span>
+            </button>
+          </template>
+        </MemberCard>
       </li>
     </ul>
+
+    <section
+      v-show="selectedMember"
+      id="member-profile"
+      ref="profilePanel"
+      class="member-profile"
+      aria-label="Профиль участника"
+      tabindex="-1"
+      @keydown.esc="closeProfile"
+    >
+      <template v-if="selectedMember">
+        <div class="member-profile__text">
+          <div class="member-profile__top">
+            <span>ТОП ИТ / ТПУ</span>
+            <button type="button" @click="closeProfile">Свернуть ×</button>
+          </div>
+
+          <h3>{{ selectedMember.name }}</h3>
+          <p>Группа {{ selectedMember.group }}</p>
+          <p>{{ selectedMember.role }}</p>
+
+          <h4>Навыки</h4>
+          <p>{{ selectedMember.skills.join(' · ') }}</p>
+
+          <h4>Контакты</h4>
+          <div class="member-profile__links">
+            <a
+              v-for="contact in selectedMember.contact"
+              :key="contact.href"
+              :href="contact.href"
+            >{{ contact.label }}</a>
+          </div>
+        </div>
+
+        <img :src="selectedMember.profileSrc" alt="" width="818" height="730">
+      </template>
+    </section>
   </section>
 </template>
 
@@ -40,5 +116,90 @@ import MemberCard from './MemberCard.vue'
 .team-list > li {
   display: grid;
   min-inline-size: 0;
+}
+
+.team-list__selected {
+  border-radius: 0.9rem;
+  outline: 2px solid #277968;
+}
+
+.profile-trigger,
+.member-profile__top button {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #bacab4;
+  border-radius: 0.5rem;
+  background: #e7eee0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-trigger {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.member-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #d1dac6;
+  border-radius: 0.9rem;
+  background: #fcfbee;
+}
+
+.member-profile__top,
+.member-profile__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.member-profile__top {
+  justify-content: space-between;
+}
+
+.member-profile__top span {
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.4rem;
+  background: #123d32;
+  color: #fffbed;
+}
+
+.member-profile h3 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+}
+
+.member-profile h4 {
+  margin: 1rem 0 0.25rem;
+}
+
+.member-profile p {
+  margin: 0.25rem 0 0;
+  line-height: 1.5;
+}
+
+.member-profile a {
+  color: inherit;
+}
+
+.member-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
+
+@media (max-width: 700px) {
+  .member-profile {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

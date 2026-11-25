@@ -5,6 +5,7 @@ defineProps<{ member: Member }>()
 </script>
 
 <template>
+  <slot name="actions" />
   <article class="member-card">
     <img
       class="member-card__cover"

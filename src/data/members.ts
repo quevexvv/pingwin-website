@@ -1,4 +1,5 @@
 export interface Member {
+  profileSrc: string
   id: string;
   name: string;
   group: string;
@@ -13,6 +14,7 @@ export interface Member {
 
 export const members: readonly Member[] = [
   {
+    profileSrc: "/images/members/vadim-profile.png",
     id: "vadim",
     name: "Вадим Воронин",
     group: "8K51T",
@@ -27,6 +29,7 @@ export const members: readonly Member[] = [
   },
 
   {
+    profileSrc: "/images/members/masha-profile.png",
     id: "masha",
     name: "Мария Кравченко",
     group: "8K51T",
@@ -41,6 +44,7 @@ export const members: readonly Member[] = [
   },
 
   {
+    profileSrc: "/images/members/vlad-profile.png",
     id: "vlad",
     name: "Владислав Демченко",
     group: "8K51T",
