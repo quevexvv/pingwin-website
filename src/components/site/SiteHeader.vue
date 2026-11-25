@@ -1,6 +1,27 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const dancePaused = ref(false)
+</script>
+
+
 <template>
   <header>
-    <strong>PingWin</strong>
+    <div class="header-bar">
+      <a class="header-bar__brand" href="#home">
+        <img src="/images/brand/hero-penguin.png" alt="" width="410" height="499">
+        <strong>PingWin</strong>
+      </a>
+
+      <span class="header-bar__program">ТОП ИТ / ТПУ</span>
+
+      <div class="header-bar__dance">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" srcset="/images/brand/header-penguins.gif">
+          <img src="/images/brand/header-penguins.png" alt="" width="432" height="156">
+        </picture>
+      </div>
+    </div>
 
     <nav class="site-dock" aria-label="Основное меню">
       <a href="#home">
@@ -15,7 +36,8 @@
       <a href="#projects">
         <span class="site-dock__icon site-dock__icon--projects" aria-hidden="true">
           <svg viewBox="0 0 30 30" width="16" height="16">
-            <path d="M2 6L12 6L16 10L26 10C28 10 29 11 29 13L29 24C29 26 28 27 26 27L4 27C2 27 1 26 1 24L1 10C1 7.33 1.33 6 2 6Z" />
+            <path
+              d="M2 6L12 6L16 10L26 10C28 10 29 11 29 13L29 24C29 26 28 27 26 27L4 27C2 27 1 26 1 24L1 10C1 7.33 1.33 6 2 6Z" />
           </svg>
         </span>
         Проекты
@@ -103,5 +125,68 @@
 
 .site-dock__icon--projects {
   background: #acddd3;
+}
+
+.header-bar,
+.header-bar__brand,
+.header-bar__dance {
+  display: flex;
+  align-items: center;
+}
+
+.header-bar {
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(0.75rem, 3vw, 1.5rem);
+  min-height: 3.5rem;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
+  color: #102a23;
+  font-family: system-ui, sans-serif;
+  box-sizing: border-box;
+  margin-block: 0.75rem 1rem;
+  border: 1px solid #d1d9c6;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.header-bar__brand {
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.header-bar__brand img {
+  width: 2rem;
+  height: auto;
+}
+
+.header-bar__program {
+  font-size: 0.75rem;
+}
+
+.header-bar__dance {
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.header-bar__dance img {
+  display: block;
+  width: clamp(4rem, 12vw, 9.6875rem);
+  height: auto;
+}
+
+.header-bar__pause {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-bar__pause {
+    display: none;
+  }
 }
 </style>
