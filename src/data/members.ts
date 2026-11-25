@@ -1,10 +1,10 @@
 export interface Member {
-  profileSrc: string
   id: string;
   name: string;
   group: string;
   role: string;
   avatarSrc: string;
+  profileSrc: string;
   skills: readonly string[];
   contact: {
     label: string;
@@ -12,14 +12,16 @@ export interface Member {
   }[];
 }
 
+const memberImagesPath = `${import.meta.env.BASE_URL}images/members/`;
+
 export const members: readonly Member[] = [
   {
-    profileSrc: "/images/members/vadim-profile.png",
     id: "vadim",
     name: "Вадим Воронин",
     group: "8K51T",
     role: "Отвечает за карточки, навыки и данные участников, оформление репозитория, Docker, CI/CD и публикацию сайта.",
-    avatarSrc: "/images/members/vadim-cover.png",
+    avatarSrc: `${memberImagesPath}vadim-cover.png`,
+    profileSrc: `${memberImagesPath}vadim-profile.png`,
     skills: ["Python", "TypeScript", "Docker", "GitHub Actions", "Git"],
     contact: [
       { label: "Email", href: "mailto:voronin.vv.08@gmail.com" },
@@ -29,12 +31,12 @@ export const members: readonly Member[] = [
   },
 
   {
-    profileSrc: "/images/members/masha-profile.png",
     id: "masha",
     name: "Мария Кравченко",
     group: "8K51T",
     role: "Готовит макет страницы, дизайн карточек, эмблемы, картинки и другое.",
-    avatarSrc: "/images/members/masha-cover.png",
+    avatarSrc: `${memberImagesPath}masha-cover.png`,
+    profileSrc: `${memberImagesPath}masha-profile.png`,
     skills: ["Figma", "TypeScript", "Python", "Git"],
     contact: [
       { label: "Email", href: "mailto:maria.kravchenko@gmail.com" },
@@ -44,12 +46,12 @@ export const members: readonly Member[] = [
   },
 
   {
-    profileSrc: "/images/members/vlad-profile.png",
     id: "vlad",
     name: "Владислав Демченко",
     group: "8K51T",
     role: "Собирает полную страницу в App.vue, делает меню, разделы о команде и проектах, подвал и общие стили",
-    avatarSrc: "/images/members/vlad-cover.png",
+    avatarSrc: `${memberImagesPath}vlad-cover.png`,
+    profileSrc: `${memberImagesPath}vlad-profile.png`,
     skills: ["Java", "TypeScript", "Git"],
     contact: [
       { label: "Email", href: "mailto:vladislav.demchenko@gmail.com" },
