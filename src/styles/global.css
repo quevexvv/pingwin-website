@@ -5,4 +5,10 @@ body {
         linear-gradient(#dfe7dc 1px, transparent 1px),
         linear-gradient(90deg, #dfe7dc 1px, transparent 1px);
     background-size: 24px 24px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
 }

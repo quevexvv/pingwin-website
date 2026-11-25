@@ -92,4 +92,18 @@ defineProps<{ member: Member }>()
   color: inherit;
   text-underline-offset: 0.18em;
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .member-card {
+    transition:
+      transform 160ms cubic-bezier(0.33, 1, 0.68, 1),
+      box-shadow 160ms cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .member-card:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 8px 20px #102a2326;
+  }
+}
+
 </style>
