@@ -72,12 +72,14 @@ const dancePaused = ref(false)
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.25rem;
   box-sizing: border-box;
-  max-width: calc(100% - 2rem);
-  padding: 0.5rem;
-  border-radius: 1rem;
+  width: min(28rem, calc(100% - 1.5rem));
+  padding: 0.5rem clamp(0.375rem, 2vw, 0.875rem);
+  border: 1px solid #b9cbb6;
+  border-radius: 1.6rem;
   background: #fff;
   box-shadow: 0 6px 20px #123d3230;
   font-family: system-ui, sans-serif;
@@ -86,27 +88,35 @@ const dancePaused = ref(false)
 .site-dock a {
   display: grid;
   justify-items: center;
-  gap: 0.25rem;
-  min-width: 3.75rem;
+  align-content: start;
+  gap: 0.375rem;
+  min-width: 0;
   min-height: 44px;
-  padding: 0.25rem;
-  border-radius: 0.5rem;
-  color: #123d32;
-  font-size: 0.75rem;
+  padding: 0.25rem 0.125rem;
+  border-radius: 0.75rem;
+  color: #102a23;
+  font-size: clamp(0.75rem, 2.8vw, 1.0625rem);
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
-}
-
-.site-dock a:hover {
-  text-decoration: underline;
 }
 
 .site-dock__icon {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
+  width: clamp(2rem, 8vw, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
   background: #b8db82;
+}
+
+.site-dock a:hover {
+  background: #eff4ed;
+}
+
+.site-dock a:focus-visible {
+  outline: 2px solid #477e73;
+  outline-offset: 2px;
 }
 
 .site-dock__icon--team {
@@ -118,11 +128,10 @@ const dancePaused = ref(false)
 }
 
 .site-dock__icon svg {
-  width: 1rem;
-  height: 1rem;
+  width: 55%;
+  height: 55%;
   fill: currentColor;
 }
-
 .site-dock__icon--projects {
   background: #acddd3;
 }
