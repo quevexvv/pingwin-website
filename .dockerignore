@@ -1,1 +1,7 @@
-# TODO: после разработки добавить в .dockerignore файлы и папки, которые не нужны в контейнере
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!src/
+!public/
