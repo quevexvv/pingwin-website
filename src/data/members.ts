@@ -4,7 +4,6 @@ import { projects } from "./projects";
 import { Project } from "./projects";
 export interface Member {
   id: string;
-  shortRole: string
   name: string;
   role: string;
   group: string;
@@ -31,10 +30,9 @@ export function getProjectsByContributor(memberId: string): readonly Project[] {
 export const members: readonly Member[] = [
   {
     id: "vadim",
-    shortRole: 'Данные и инфраструктура',
     name: "Вадим Воронин",
     group: "8K51T",
-    role: "Отвечает за карточки, навыки и данные участников, оформление репозитория, Docker, CI/CD и публикацию сайта.",
+    role: "Архитектура и разработка",
     projects: getProjectsByContributor("vadim"),
     avatarSrc: `${memberImagesPath}vadim-cover.png`,
     profileSrc: `${memberImagesPath}vadim-profile.png`,
@@ -48,10 +46,9 @@ export const members: readonly Member[] = [
 
   {
     id: "masha",
-    shortRole: 'Дизайн интерфейсов',
     name: "Мария Кравченко",
     group: "8K51T",
-    role: "Готовит макет страницы, дизайн карточек, эмблемы, картинки и другое.",
+    role: "Макет и иллюстрации",
     projects: getProjectsByContributor("masha"),
     avatarSrc: `${memberImagesPath}masha-cover.png`,
     profileSrc: `${memberImagesPath}masha-profile.png`,
@@ -65,10 +62,9 @@ export const members: readonly Member[] = [
 
   {
     id: "vlad",
-    shortRole: 'Фронтенд и вёрстка',
     name: "Владислав Демченко",
     group: "8K51T",
-    role: "Собирает полную страницу в App.vue, делает меню, разделы о команде и проектах, подвал и общие стили",
+    role: "Вёрстка и навигация",
     projects: getProjectsByContributor("vlad"),
     avatarSrc: `${memberImagesPath}vlad-cover.png`,
     profileSrc: `${memberImagesPath}vlad-profile.png`,
