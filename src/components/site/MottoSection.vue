@@ -23,7 +23,7 @@
   border-radius: 0.75rem;
   background: #fcf5e8;
   color: #102a23;
-  font-family: system-ui, sans-serif;
+  
 }
 
 .motto h2 {
@@ -38,6 +38,8 @@
   font-size: clamp(1.25rem, 3vw, 2.25rem);
   font-weight: 800;
   line-height: 1.15;
+  font-family: var(--font-motto);
+  font-weight: 800;
 }
 
 .motto img {

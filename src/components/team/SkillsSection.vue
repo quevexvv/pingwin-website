@@ -31,7 +31,6 @@ import { tools } from "../../data/tools";
   border-radius: 0.75rem;
   background: #103e32;
   color: #fcfbee;
-  font-family: system-ui, sans-serif;
 }
 
 .skills h2 {

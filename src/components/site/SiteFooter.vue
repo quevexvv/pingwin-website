@@ -45,7 +45,6 @@
   border-radius: 0.75rem;
   background: #0c3028;
   color: #fcfbee;
-  font-family: system-ui, sans-serif;
 }
 
 .site-footer__spark {
