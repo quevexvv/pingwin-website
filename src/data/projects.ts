@@ -11,6 +11,7 @@ export interface Project {
   cover: { src: string; alt: string };
   contributors: readonly {
     memberId: string;
+    name?: string;
     contribution: string;
   }[];
   story: {
@@ -29,7 +30,7 @@ const pingwinWebsite: Project = {
   title: "Сайт PingWin",
   scope: "team",
   summary: "Сайт-визитка команды для хакатона «Волга.ТОП».",
-  technologies: ["Vue", "TypeScript"],
+  technologies: ["Vue", "TypeScript", "Vite"],
   links: [
     {
       label: "Исходный код",
@@ -59,8 +60,9 @@ const funFlowProject: Project = {
   id: "funflow-project",
   title: "Tail Thief",
   scope: "team",
-  summary: "Игра на Unity для геймджема FunFlow × ТПУ.",
-  technologies: ["Unity", "C#"],
+  summary:
+    "Игра для геймджема FunFlow × ТПУ. Бобёр собирает добычу в ночном музее и ищет выход, пока его не поймал охранник.",
+  technologies: ["Unity", "C#", "URP", "Blender"],
   links: [
     {
       label: "Исходный код",
@@ -74,105 +76,130 @@ const funFlowProject: Project = {
   contributors: [
     {
       memberId: "vadim",
-      contribution: "Ядро, сцена, сборка",
+      contribution: "Ядро игры, главная сцена и сборка",
     },
     {
       memberId: "masha",
       contribution: "Дизайн персонажа, интерфейса, звуков и эффектов",
     },
-    { memberId: "vlad", contribution: "Персонаж и запуск, модели" },
+    { memberId: "vlad", contribution: "Механика запуска персонажа и 3D-модели" },
+    {
+      memberId: "arseniy",
+      name: "Арсений Белобородов",
+      contribution: "Добыча, механика мешка и музыка",
+    },
+    {
+      memberId: "artem",
+      name: "Артём Захидов",
+      contribution: "Уровни, ловушки и охранник",
+    },
   ],
   story: {
-    task: "Создать увлекательную игру за 3 дня с механикой сбора предметов.",
-    solution: "Разработка игры на Unity с использованием C#.",
-    result: "Игра с функционалом сбора предметов и управления персонажем.",
+    task: "Сделать игру, в которой вес собранной добычи влияет на прохождение.",
+    solution:
+      "Игрок запускает бобра мышью. Чем тяжелее мешок, тем короче скольжение и тем тщательнее нужно планировать путь.",
+    result:
+      "Три уровня с ловушками, тревогой и охранником. В репозитории есть сборки для Windows и Linux.",
   },
 };
 
 const vadimPersonalProject: Project = {
   id: "vadim-personal-project",
-  title: "Личный проект Вадима",
+  title: "Clean Timetable for TPU",
   scope: "personal",
-  summary: "Личный проект Вадима для демонстрации навыков.",
-  technologies: ["TypeScript", "Python"],
+  summary:
+    "Расширение браузера, которое скрывает лишние пары в расписании Политеха.",
+  technologies: ["JavaScript", "WebExtensions", "CSS"],
   links: [
     {
       label: "Исходный код",
-      href: "",
+      href: "https://github.com/quevexvv/clean-timetable",
+    },
+    {
+      label: "В каталоге Firefox",
+      href: "https://addons.mozilla.org/ru/firefox/addon/clean-timetable-for-tpu/",
     },
   ],
   cover: {
     src: `${projectsImagesPath}vadim-personal-project-cover.png`,
-    alt: "Главная страница личного проекта Вадима",
+    alt: "Полное расписание и расписание после фильтрации",
   },
   contributors: [
     {
       memberId: "vadim",
-      contribution: "Полная разработка и дизайн",
+      contribution: "Разработка расширения, правил фильтрации и интерфейса расписания",
     },
   ],
   story: {
-    task: "Создать личный проект для демонстрации навыков.",
-    solution: "Разработка проекта с использованием TypeScript и Python.",
-    result: "Функциональный проект с демонстрацией навыков.",
+    task: "Сделать общее расписание группы удобным для личного пользования.",
+    solution:
+      "Пару можно скрыть на одну дату или по постоянному правилу. Настройки хранятся в браузере и работают на обоих сайтах расписания ТПУ.",
+    result:
+      "Расширение опубликовано в каталоге Firefox. Сборка для Chromium доступна в репозитории.",
   },
 };
 
 const mashaPersonalProject: Project = {
   id: "masha-personal-project",
-  title: "Личный проект Маши",
+  title: "TripGen - прогулки по Томску",
   scope: "personal",
-  summary: "Личный проект Маши для демонстрации навыков.",
-  technologies: ["TypeScript", "Python"],
+  summary:
+    "Веб-приложение для выбора прогулочного маршрута по Томску под настроение, темп и свободное время.",
+  technologies: ["React", "TypeScript", "Vite", "Pigeon Maps"],
   links: [
     {
       label: "Исходный код",
-      href: "",
+      href: "https://github.com/nkz18maria-ui/walk-app-tomsk",
     },
   ],
   cover: {
     src: `${projectsImagesPath}masha-personal-project-cover.png`,
-    alt: "Главная страница личного проекта Маши",
+    alt: "Главный экран TripGen с картой Томска",
   },
   contributors: [
     {
       memberId: "masha",
-      contribution: "Полная разработка и дизайн",
+      contribution: "Фронтенд приложения для прогулок",
     },
   ],
   story: {
-    task: "Создать личный проект для демонстрации навыков.",
-    solution: "Разработка проекта с использованием TypeScript и Python.",
-    result: "Функциональный проект с демонстрацией навыков.",
+    task: "Помочь выбрать маршрут для прогулки, когда хочется открыть новое место в городе.",
+    solution:
+      "Пользователь задаёт настроение, длительность и темп. Приложение передаёт эти параметры и точку старта сервису маршрутов.",
+    result:
+      "В интерфейсе можно настроить прогулку и посмотреть предложенный круговой маршрут на карте.",
   },
 };
 
 const vladPersonalProject: Project = {
   id: "vlad-personal-project",
-  title: "Личный проект Влада",
+  title: "SnowBall",
   scope: "personal",
-  summary: "Личный проект Влада для демонстрации навыков.",
-  technologies: ["TypeScript", "Python"],
+  summary:
+    "Десктопное приложение для сбора связанных публикаций из ВКонтакте методом «снежного кома».",
+  technologies: ["Python", "FastAPI", "Electron", "React", "TypeScript", "GLiNER"],
   links: [
     {
       label: "Исходный код",
-      href: "",
+      href: "https://github.com/CatGamer7/snowball-parsing-app",
     },
   ],
   cover: {
     src: `${projectsImagesPath}vlad-personal-project-cover.png`,
-    alt: "Главная страница личного проекта Влада",
+    alt: "Экран настройки исходных записей и моделей SnowBall",
   },
   contributors: [
     {
       memberId: "vlad",
-      contribution: "Полная разработка и дизайн",
+      contribution: "Работа над бэкендом и сборкой установщика для Windows",
     },
   ],
   story: {
-    task: "Создать личный проект для демонстрации навыков.",
-    solution: "Разработка проекта с использованием TypeScript и Python.",
-    result: "Функциональный проект с демонстрацией навыков.",
+    task: "Дать исследователю графический интерфейс для сбора публикаций, связанных с исходными источниками.",
+    solution:
+      "Бэкенд получает данные через VK API и использует GLiNER для извлечения сущностей, по которым ищет связанные публикации.",
+    result:
+      "В приложении можно указать исходные записи, выбрать модель и задать глубину сбора. В репозитории предусмотрена сборка установщика для Windows.",
   },
 };
 
