@@ -1,109 +1,127 @@
 <script setup lang="ts">
 import type { Member } from '../../data/members'
 
-defineProps<{ member: Member }>()
+defineProps<{ member: Member; expanded: boolean }>()
+
+const emit = defineEmits<{ toggle: [event: MouseEvent] }>()
 </script>
 
 <template>
-  <slot name="actions" />
-  <article class="member-card">
-    <img
-      class="member-card__cover"
-      :src="member.avatarSrc"
-      alt=""
-      width="696"
-      height="292"
-    >
+  <button
+    type="button"
+    class="member-card"
+    :data-member="member.id"
+    :aria-expanded="expanded"
+    aria-controls="member-profile"
+    @click="emit('toggle', $event)"
+  >
+    <span class="member-card__swatch" aria-hidden="true"></span>
 
-    <header>
-      <h3>{{ member.name }}</h3>
-      <p class="member-card__group">{{ member.group }}</p>
-    </header>
+    <span class="member-card__text">
+      <strong>{{ member.name }}</strong>
+      <span>{{ member.shortRole }}</span>
+    </span>
 
-    <p class="member-card__role">{{ member.role }}</p>
-
-    <ul class="member-card__skills" aria-label="Навыки">
-      <li v-for="skill in member.skills" :key="skill">{{ skill }}</li>
-    </ul>
-
-    <ul class="member-card__contacts" aria-label="Контакты">
-      <li v-for="contact in member.contact" :key="contact.href">
-        <a :href="contact.href">{{ contact.label }}</a>
-      </li>
-    </ul>
-  </article>
+    <span class="member-card__arrow" aria-hidden="true"></span>
+  </button>
 </template>
 
 <style scoped>
 .member-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid #d1dac6;
-  border-radius: 0.9rem;
+  --member-accent: #acddd3;
+  --member-border: #bddbd3;
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  flex: 1;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--member-border);
+  border-radius: 1rem;
   background: #fcfbee;
   color: #102a23;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.member-card__cover {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.65rem;
+.member-card[data-member="masha"] {
+  --member-accent: #ffdec7;
+  --member-border: #efddc8;
 }
 
-.member-card h3 {
-  margin: 0;
-  font-size: 1.35rem;
+.member-card[data-member="vlad"] {
+  --member-accent: #bbdc83;
+  --member-border: #cddda9;
+}
+
+.member-card__swatch {
+  width: clamp(2.75rem, 9vw, 3.5rem);
+  aspect-ratio: 1;
+  border-radius: 0.625rem;
+  background: var(--member-accent);
+}
+
+.member-card__text {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.member-card__text strong {
+  font-size: 1.125rem;
   line-height: 1.2;
 }
 
-.member-card__group,
-.member-card__role {
-  margin: 0;
-  line-height: 1.5;
+.member-card__text > span {
+  color: #426357;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.member-card__skills,
-.member-card__contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.member-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--member-accent);
 }
 
-.member-card__skills li {
-  padding: 0.2rem 0.55rem;
-  border-radius: 0.4rem;
-  background: #e7eee0;
+.member-card__arrow::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  content: '';
 }
 
-.member-card__contacts {
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid #d1dac6;
+.member-card[aria-expanded="true"] {
+  border-color: #277968;
+  box-shadow: inset 0 0 0 1px #277968;
 }
 
-.member-card__contacts a {
-  color: inherit;
-  text-underline-offset: 0.18em;
+.member-card[aria-expanded="true"] .member-card__arrow {
+  transform: rotate(180deg);
+}
+
+.member-card:focus-visible {
+  outline: 2px solid #277968;
+  outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .member-card {
-    transition:
-      transform 160ms cubic-bezier(0.33, 1, 0.68, 1),
-      box-shadow 160ms cubic-bezier(0.33, 1, 0.68, 1);
+    transition: transform 160ms ease;
   }
 
   .member-card:hover {
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 8px 20px #102a2326;
+    transform: translateY(-2px) scale(1.015);
   }
 }
-
 </style>

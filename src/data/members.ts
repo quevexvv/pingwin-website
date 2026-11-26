@@ -1,5 +1,7 @@
+/// <reference path="../env.d.ts" />
 export interface Member {
   id: string;
+  shortRole: string
   name: string;
   group: string;
   role: string;
@@ -17,6 +19,7 @@ const memberImagesPath = `${import.meta.env.BASE_URL}images/members/`;
 export const members: readonly Member[] = [
   {
     id: "vadim",
+    shortRole: 'Данные и инфраструктура',
     name: "Вадим Воронин",
     group: "8K51T",
     role: "Отвечает за карточки, навыки и данные участников, оформление репозитория, Docker, CI/CD и публикацию сайта.",
@@ -32,6 +35,7 @@ export const members: readonly Member[] = [
 
   {
     id: "masha",
+    shortRole: 'Дизайн интерфейсов',
     name: "Мария Кравченко",
     group: "8K51T",
     role: "Готовит макет страницы, дизайн карточек, эмблемы, картинки и другое.",
@@ -47,6 +51,7 @@ export const members: readonly Member[] = [
 
   {
     id: "vlad",
+    shortRole: 'Фронтенд и вёрстка',
     name: "Владислав Демченко",
     group: "8K51T",
     role: "Собирает полную страницу в App.vue, делает меню, разделы о команде и проектах, подвал и общие стили",

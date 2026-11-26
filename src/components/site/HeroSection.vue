@@ -13,9 +13,10 @@
 
       <div class="hero__actions">
         <a class="hero__link hero__link--projects" href="#projects">
-          Смотреть проекты →
+          Смотреть проекты
         </a>
-        <a class="hero__link" href="#members">Участники ↓</a>
+        <a class="hero__link" href="#members">Участники</a>
+        <a class="hero__link" href="#skills">Навыки</a>
       </div>
     </div>
 
