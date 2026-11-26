@@ -23,6 +23,16 @@ async function toggleProfile(member: Member, event: MouseEvent) {
   await nextTick()
   profilePanel.value?.focus()
 }
+
+function toggleFromCard(event: MouseEvent) {
+  const target = event.target
+
+  if (!(target instanceof Element)) return
+  if (!target.closest('.member-card') || target.closest('a, button')) return
+
+  const item = event.currentTarget as HTMLElement
+  item.querySelector<HTMLButtonElement>('.profile-trigger')?.click()
+}
 </script>
 
 <template>
@@ -30,8 +40,12 @@ async function toggleProfile(member: Member, event: MouseEvent) {
     <h2 id="team-title">Команда</h2>
 
     <ul class="team-list" role="list">
-      <li v-for="member in members" :key="member.id"
-        :class="{ 'team-list__selected': selectedMember?.id === member.id }">
+      <li 
+        v-for="member in members" 
+        :key="member.id"
+        :class="{ 'team-list__selected': selectedMember?.id === member.id }"
+        @click="toggleFromCard"
+        >
         <MemberCard :member="member">
           <template #actions>
             <button type="button" class="profile-trigger" aria-controls="member-profile"
@@ -110,9 +124,10 @@ async function toggleProfile(member: Member, event: MouseEvent) {
   list-style: none;
 }
 
-.team-list>li {
-  display: grid;
-  grid-template-rows: max-content 1fr;
+.team-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   min-inline-size: 0;
 }
 

@@ -5,7 +5,6 @@ defineProps<{ member: Member }>()
 </script>
 
 <template>
-  <slot name="actions" />
   <article class="member-card">
     <img
       class="member-card__cover"
@@ -32,12 +31,15 @@ defineProps<{ member: Member }>()
       </li>
     </ul>
   </article>
+  <slot name="actions" />
 </template>
 
 <style scoped>
 .member-card {
+  cursor: pointer;
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: 0.75rem;
   min-width: 0;
   padding: 0.75rem;
