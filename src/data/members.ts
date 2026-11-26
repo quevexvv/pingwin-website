@@ -1,10 +1,14 @@
 /// <reference path="../env.d.ts" />
+
+import { projects } from "./projects";
+import { Project } from "./projects";
 export interface Member {
   id: string;
   shortRole: string
   name: string;
-  group: string;
   role: string;
+  group: string;
+  projects: readonly Project[];
   avatarSrc: string;
   profileSrc: string;
   skills: readonly string[];
@@ -16,6 +20,14 @@ export interface Member {
 
 const memberImagesPath = `${import.meta.env.BASE_URL}images/members/`;
 
+export function getProjectsByContributor(memberId: string): readonly Project[] {
+  return projects.filter((project) =>
+    project.contributors.some(
+      (contributor) => contributor.memberId === memberId,
+    ),
+  );
+}
+
 export const members: readonly Member[] = [
   {
     id: "vadim",
@@ -23,6 +35,7 @@ export const members: readonly Member[] = [
     name: "Вадим Воронин",
     group: "8K51T",
     role: "Отвечает за карточки, навыки и данные участников, оформление репозитория, Docker, CI/CD и публикацию сайта.",
+    projects: getProjectsByContributor("vadim"),
     avatarSrc: `${memberImagesPath}vadim-cover.png`,
     profileSrc: `${memberImagesPath}vadim-profile.png`,
     skills: ["Python", "TypeScript", "Docker", "GitHub Actions", "Git"],
@@ -39,6 +52,7 @@ export const members: readonly Member[] = [
     name: "Мария Кравченко",
     group: "8K51T",
     role: "Готовит макет страницы, дизайн карточек, эмблемы, картинки и другое.",
+    projects: getProjectsByContributor("masha"),
     avatarSrc: `${memberImagesPath}masha-cover.png`,
     profileSrc: `${memberImagesPath}masha-profile.png`,
     skills: ["Figma", "TypeScript", "Python", "Git"],
@@ -55,6 +69,7 @@ export const members: readonly Member[] = [
     name: "Владислав Демченко",
     group: "8K51T",
     role: "Собирает полную страницу в App.vue, делает меню, разделы о команде и проектах, подвал и общие стили",
+    projects: getProjectsByContributor("vlad"),
     avatarSrc: `${memberImagesPath}vlad-cover.png`,
     profileSrc: `${memberImagesPath}vlad-profile.png`,
     skills: ["Java", "TypeScript", "Git"],
