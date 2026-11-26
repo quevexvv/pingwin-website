@@ -13,7 +13,7 @@ body {
     max-width: 1280px;
     min-height: 100vh;
     margin-inline: auto;
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
     background-color: transparent;
 }
 
