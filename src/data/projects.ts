@@ -103,8 +103,8 @@ const funFlowProject: Project = {
   },
 };
 
-const vadimPersonalProject: Project = {
-  id: "vadim-personal-project",
+const cleanTimetableProject: Project = {
+  id: "clean-timetable",
   title: "Clean Timetable for TPU",
   scope: "personal",
   summary:
@@ -139,9 +139,9 @@ const vadimPersonalProject: Project = {
   },
 };
 
-const mashaPersonalProject: Project = {
-  id: "masha-personal-project",
-  title: "TripGen - прогулки по Томску",
+const tripGenProject: Project = {
+  id: "tripgen",
+  title: "TripGen  прогулки по Томску",
   scope: "personal",
   summary:
     "Веб-приложение для выбора прогулочного маршрута по Томску под настроение, темп и свободное время.",
@@ -171,8 +171,8 @@ const mashaPersonalProject: Project = {
   },
 };
 
-const vladPersonalProject: Project = {
-  id: "vlad-personal-project",
+const snowBallProject: Project = {
+  id: "snowball",
   title: "SnowBall",
   scope: "personal",
   summary:
@@ -206,7 +206,7 @@ const vladPersonalProject: Project = {
 projects.push(
   pingwinWebsite,
   funFlowProject,
-  vadimPersonalProject,
-  mashaPersonalProject,
-  vladPersonalProject,
+  cleanTimetableProject,
+  tripGenProject,
+  snowBallProject,
 );

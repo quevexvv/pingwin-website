@@ -22,44 +22,24 @@ const dancePaused = ref(false)
         </picture>
       </div>
     </div>
-
     <nav class="site-dock" aria-label="Основное меню">
       <a href="#home">
-        <span class="site-dock__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16">
-            <path d="M3 11 12 3l9 8h-3v9h-4v-6h-4v6H6v-9z" />
-          </svg>
-        </span>
+        <img class="site-dock__icon" src="/images/navigation/home.webp" alt="" width="164" height="144">
         Главная
       </a>
 
-
       <a href="#members">
-        <span class="site-dock__icon site-dock__icon--team" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16">
-            <circle cx="12" cy="7" r="4" />
-            <path d="M4 21v-2a8 8 0 0 1 16 0v2z" />
-          </svg>
-        </span>
+        <img class="site-dock__icon" src="/images/navigation/team.webp" alt="" width="164" height="144">
         Команда
       </a>
 
       <a href="#projects">
-        <span class="site-dock__icon site-dock__icon--projects" aria-hidden="true">
-          <svg viewBox="0 0 30 30" width="16" height="16">
-            <path
-              d="M2 6L12 6L16 10L26 10C28 10 29 11 29 13L29 24C29 26 28 27 26 27L4 27C2 27 1 26 1 24L1 10C1 7.33 1.33 6 2 6Z" />
-          </svg>
-        </span>
+        <img class="site-dock__icon" src="/images/navigation/projects.webp" alt="" width="164" height="144">
         Проекты
       </a>
 
       <a href="#contacts">
-        <span class="site-dock__icon site-dock__icon--contacts" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16">
-            <path d="M2 4h20v2l-10 7L2 6zm0 5 10 7 10-7v11H2z" />
-          </svg>
-        </span>
+        <img class="site-dock__icon" src="/images/navigation/contacts.webp" alt="" width="164" height="144">
         Контакты
       </a>
     </nav>
@@ -81,7 +61,7 @@ const dancePaused = ref(false)
   padding: 0.5rem clamp(0.375rem, 2vw, 0.875rem);
   border: 1px solid #b9cbb6;
   border-radius: 1.6rem;
-  background: #fff;
+  background: #fffdf8;
   box-shadow: 0 6px 20px #123d3230;
 }
 
@@ -95,19 +75,17 @@ const dancePaused = ref(false)
   padding: 0.25rem 0.125rem;
   border-radius: 0.75rem;
   color: #102a23;
-  font-size: clamp(0.75rem, 2.8vw, 1.0625rem);
+  font-size: clamp(0.75rem, 2.8vw, 1rem);
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
 }
 
 .site-dock__icon {
-  display: grid;
-  place-items: center;
-  width: clamp(2rem, 8vw, 3.25rem);
-  aspect-ratio: 1;
-  border-radius: 0.75rem;
-  background: #b8db82;
+  display: block;
+  width: clamp(2.5rem, 12.5vw, 4.125rem);
+  height: auto;
 }
 
 .site-dock a:hover {
@@ -119,21 +97,14 @@ const dancePaused = ref(false)
   outline-offset: 2px;
 }
 
-.site-dock__icon--team {
-  background: #ffb780;
-}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-dock__icon {
+    transition: transform 160ms ease;
+  }
 
-.site-dock__icon--contacts {
-  background: #d6e7cf;
-}
-
-.site-dock__icon svg {
-  width: 55%;
-  height: 55%;
-  fill: currentColor;
-}
-.site-dock__icon--projects {
-  background: #acddd3;
+  .site-dock a:hover .site-dock__icon {
+    transform: translateY(-2px);
+  }
 }
 
 .header-bar,
@@ -191,6 +162,7 @@ const dancePaused = ref(false)
   color: inherit;
   cursor: pointer;
 }
+
 .header-bar__brand strong {
   font-family: var(--font-brand);
   font-weight: 400;
