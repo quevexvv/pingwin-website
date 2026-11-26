@@ -34,7 +34,6 @@
   border-radius: 0.75rem;
   background: #fcfbee;
   color: #102a23;
-  font-family: system-ui, sans-serif;
 }
 
 .about h2 {

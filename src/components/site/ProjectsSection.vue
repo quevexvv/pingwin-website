@@ -140,7 +140,6 @@ async function toggleProject(project: PersonalProject, event: MouseEvent) {
 .projects {
     margin-block: 3.5rem;
     color: #102a23;
-    font-family: system-ui, sans-serif;
 }
 
 .projects h2 {

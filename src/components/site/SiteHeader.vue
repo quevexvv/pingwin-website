@@ -83,7 +83,6 @@ const dancePaused = ref(false)
   border-radius: 1.6rem;
   background: #fff;
   box-shadow: 0 6px 20px #123d3230;
-  font-family: system-ui, sans-serif;
 }
 
 .site-dock a {
@@ -150,7 +149,6 @@ const dancePaused = ref(false)
   min-height: 3.5rem;
   padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
   color: #102a23;
-  font-family: system-ui, sans-serif;
   box-sizing: border-box;
   margin-block: 0.75rem 1rem;
   border: 1px solid #d1d9c6;
@@ -192,6 +190,10 @@ const dancePaused = ref(false)
   background: transparent;
   color: inherit;
   cursor: pointer;
+}
+.header-bar__brand strong {
+  font-family: var(--font-brand);
+  font-weight: 400;
 }
 
 @media (prefers-reduced-motion: reduce) {

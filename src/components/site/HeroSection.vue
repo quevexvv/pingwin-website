@@ -38,7 +38,6 @@
   border-radius: 1rem;
   background: #103e32;
   color: #fcfbee;
-  font-family: system-ui, sans-serif;
 }
 
 .hero__badge {
@@ -70,6 +69,8 @@
   margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
   font-size: clamp(3.5rem, 10.5vw, 8.5rem);
   line-height: 0.95;
+  font-family: var(--font-brand);
+  font-weight: 400;
 }
 
 .hero__description {
@@ -98,6 +99,7 @@
   background: #175441;
   color: #fcfbee;
   text-decoration: none;
+  font-weight: 700;
 }
 
 .hero__link:hover {

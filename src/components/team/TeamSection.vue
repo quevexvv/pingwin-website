@@ -134,7 +134,6 @@ function toggleFromCard(event: MouseEvent) {
 .team-section {
   margin-block: 3.5rem;
   color: #102a23;
-  font-family: system-ui, sans-serif;
 }
 
 .team-section h2 {
