@@ -12,18 +12,31 @@ function closeProfile() {
   triggerButton?.focus()
 }
 
+function scrollToProfile() {
+  if (selectedMember.value) {
+    profilePanel.value?.scrollIntoView({ block: 'start' })
+  }
+}
+
 async function toggleProfile(member: Member, event: MouseEvent) {
   if (selectedMember.value?.id === member.id) {
     closeProfile()
     return
   }
 
+  const wasOpen = selectedMember.value !== null
   triggerButton = event.currentTarget as HTMLButtonElement
   selectedMember.value = member
-  await nextTick()
-  profilePanel.value?.focus()
-}
 
+  await nextTick()
+  if (selectedMember.value?.id !== member.id) return
+
+  profilePanel.value?.focus({ preventScroll: true })
+
+  if (wasOpen) {
+    scrollToProfile()
+  }
+}
 function toggleFromCard(event: MouseEvent) {
   const target = event.target
 
@@ -59,7 +72,7 @@ function toggleFromCard(event: MouseEvent) {
     </ul>
 
     <div id="member-profile">
-      <Transition name="profile">
+      <Transition name="profile" @after-enter="scrollToProfile">
         <div v-if="selectedMember" class="profile-reveal">
           <div class="profile-reveal__inner">
             <section ref="profilePanel" class="member-profile" aria-label="Профиль участника" tabindex="-1"
@@ -155,6 +168,7 @@ function toggleFromCard(event: MouseEvent) {
 }
 
 .member-profile {
+  scroll-margin-top: 1rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
   align-items: start;
