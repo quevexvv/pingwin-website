@@ -16,6 +16,7 @@
           Смотреть проекты →
         </a>
         <a class="hero__link" href="#members">Участники ↓</a>
+        <a class="hero__link" href="#skills">Навыки ↓</a>
       </div>
     </div>
 
