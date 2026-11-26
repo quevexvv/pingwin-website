@@ -74,46 +74,21 @@ function toggleFromCard(event: MouseEvent) {
     <h2 id="team-title">Команда</h2>
 
     <ul class="team-list" role="list">
-      <li
-        v-for="member in members"
-        :key="member.id"
-        :class="{ 'team-list__selected': selectedMember?.id === member.id }"
-        @click="toggleFromCard"
-      >
-        <MemberCard :member="member">
-          <template #actions>
-            <button
-              type="button"
-              class="profile-trigger"
-              aria-controls="member-profile"
-              :aria-expanded="selectedMember?.id === member.id"
-              @click="toggleProfile(member, $event)"
-            >
-              {{ selectedMember?.id === member.id ? 'Свернуть профиль' : 'Открыть профиль' }}
-              <span aria-hidden="true">{{ selectedMember?.id === member.id ? '↑' : '↓' }}</span>
-            </button>
-          </template>
-        </MemberCard>
+      <li v-for="member in members" :key="member.id">
+        <MemberCard :member="member" :expanded="selectedMember?.id === member.id"
+          @toggle="toggleProfile(member, $event)" />
 
         <div class="member-profile-slot"></div>
       </li>
     </ul>
 
-    <Teleport
-      :to="mobileProfileTarget ?? 'body'"
-      :disabled="!isMobile || !mobileProfileTarget"
-    >
+    <Teleport :to="mobileProfileTarget ?? 'body'" :disabled="!isMobile || !mobileProfileTarget">
       <div id="member-profile">
         <Transition name="profile" @after-enter="scrollToProfile">
           <div v-if="selectedMember" class="profile-reveal">
             <div class="profile-reveal__inner">
-              <section
-                ref="profilePanel"
-                class="member-profile"
-                aria-label="Профиль участника"
-                tabindex="-1"
-                @keydown.esc="closeProfile"
-              >
+              <section ref="profilePanel" class="member-profile" aria-label="Профиль участника" tabindex="-1"
+                @keydown.esc="closeProfile">
                 <div class="member-profile__text">
                   <div class="member-profile__top">
                     <span>ТОП ИТ / ТПУ</span>
@@ -129,11 +104,7 @@ function toggleFromCard(event: MouseEvent) {
 
                   <h4>Контакты</h4>
                   <div class="member-profile__links">
-                    <a
-                      v-for="contact in selectedMember.contact"
-                      :key="contact.href"
-                      :href="contact.href"
-                    >
+                    <a v-for="contact in selectedMember.contact" :key="contact.href" :href="contact.href">
                       {{ contact.label }}
                     </a>
                   </div>
@@ -181,7 +152,7 @@ function toggleFromCard(event: MouseEvent) {
   list-style: none;
 }
 
-.team-list > li {
+.team-list>li {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -309,6 +280,7 @@ function toggleFromCard(event: MouseEvent) {
 }
 
 @media (max-width: 700px) {
+
   .team-list,
   .member-profile {
     grid-template-columns: 1fr;
@@ -324,6 +296,7 @@ function toggleFromCard(event: MouseEvent) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
   .profile-enter-active,
   .profile-leave-active {
     transition:
@@ -331,8 +304,8 @@ function toggleFromCard(event: MouseEvent) {
       opacity 200ms cubic-bezier(0.33, 1, 0.68, 1);
   }
 
-  .profile-enter-active > .profile-reveal__inner,
-  .profile-leave-active > .profile-reveal__inner {
+  .profile-enter-active>.profile-reveal__inner,
+  .profile-leave-active>.profile-reveal__inner {
     overflow: hidden;
   }
 
