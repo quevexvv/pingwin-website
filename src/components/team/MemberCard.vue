@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { Member } from '../../data/members'
+import type { Member } from "../../data/members";
 
-defineProps<{ member: Member; expanded: boolean }>()
+defineProps<{ member: Member; expanded: boolean }>();
 
-const emit = defineEmits<{ toggle: [event: MouseEvent] }>()
+const emit = defineEmits<{ toggle: [event: MouseEvent] }>();
 </script>
 
 <template>
@@ -19,7 +19,7 @@ const emit = defineEmits<{ toggle: [event: MouseEvent] }>()
 
     <span class="member-card__text">
       <strong>{{ member.name }}</strong>
-      <span>{{ member.shortRole }}</span>
+      <span>{{ member.role }}</span>
     </span>
 
     <span class="member-card__arrow" aria-hidden="true"></span>
@@ -98,7 +98,7 @@ const emit = defineEmits<{ toggle: [event: MouseEvent] }>()
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: translateY(-2px) rotate(45deg);
-  content: '';
+  content: "";
 }
 
 .member-card[aria-expanded="true"] {

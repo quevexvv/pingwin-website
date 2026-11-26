@@ -1,71 +1,63 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { members, type Member } from '../../data/members'
-import MemberCard from './MemberCard.vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { members, type Member } from "../../data/members";
+import MemberCard from "./MemberCard.vue";
 
-const selectedMember = ref<Member | null>(null)
-const profilePanel = ref<HTMLElement | null>(null)
-const isMobile = ref(false)
-const mobileProfileTarget = ref<HTMLElement | null>(null)
+const selectedMember = ref<Member | null>(null);
+const profilePanel = ref<HTMLElement | null>(null);
+const isMobile = ref(false);
+const mobileProfileTarget = ref<HTMLElement | null>(null);
 
-let mobileQuery: MediaQueryList | undefined
-let triggerButton: HTMLButtonElement | null = null
+let mobileQuery: MediaQueryList | undefined;
+let triggerButton: HTMLButtonElement | null = null;
 
 function updateMobileLayout() {
-  isMobile.value = mobileQuery?.matches ?? false
+  isMobile.value = mobileQuery?.matches ?? false;
 }
 
 onMounted(() => {
-  mobileQuery = window.matchMedia('(max-width: 700px)')
-  updateMobileLayout()
-  mobileQuery.addEventListener('change', updateMobileLayout)
-})
+  mobileQuery = window.matchMedia("(max-width: 700px)");
+  updateMobileLayout();
+  mobileQuery.addEventListener("change", updateMobileLayout);
+});
 
 onBeforeUnmount(() => {
-  mobileQuery?.removeEventListener('change', updateMobileLayout)
-})
+  mobileQuery?.removeEventListener("change", updateMobileLayout);
+});
 
 function closeProfile() {
-  selectedMember.value = null
-  triggerButton?.focus()
+  selectedMember.value = null;
+  triggerButton?.focus();
 }
 
 function scrollToProfile() {
   if (selectedMember.value) {
-    profilePanel.value?.scrollIntoView({ block: 'start' })
+    profilePanel.value?.scrollIntoView({ block: "start" });
   }
 }
 
 async function toggleProfile(member: Member, event: MouseEvent) {
   if (selectedMember.value?.id === member.id) {
-    closeProfile()
-    return
+    closeProfile();
+    return;
   }
 
-  const wasOpen = selectedMember.value !== null
-  triggerButton = event.currentTarget as HTMLButtonElement
+  const wasOpen = selectedMember.value !== null;
+  triggerButton = event.currentTarget as HTMLButtonElement;
   mobileProfileTarget.value =
-    triggerButton.closest('li')?.querySelector<HTMLElement>('.member-profile-slot') ?? null
-  selectedMember.value = member
+    triggerButton
+      .closest("li")
+      ?.querySelector<HTMLElement>(".member-profile-slot") ?? null;
+  selectedMember.value = member;
 
-  await nextTick()
-  if (selectedMember.value?.id !== member.id) return
+  await nextTick();
+  if (selectedMember.value?.id !== member.id) return;
 
-  profilePanel.value?.focus({ preventScroll: true })
+  profilePanel.value?.focus({ preventScroll: true });
 
   if (wasOpen) {
-    scrollToProfile()
+    scrollToProfile();
   }
-}
-
-function toggleFromCard(event: MouseEvent) {
-  const target = event.target
-
-  if (!(target instanceof Element)) return
-  if (!target.closest('.member-card') || target.closest('a, button')) return
-
-  const item = event.currentTarget as HTMLElement
-  item.querySelector<HTMLButtonElement>('.profile-trigger')?.click()
 }
 </script>
 
@@ -75,24 +67,37 @@ function toggleFromCard(event: MouseEvent) {
 
     <ul class="team-list" role="list">
       <li v-for="member in members" :key="member.id">
-        <MemberCard :member="member" :expanded="selectedMember?.id === member.id"
-          @toggle="toggleProfile(member, $event)" />
+        <MemberCard
+          :member="member"
+          :expanded="selectedMember?.id === member.id"
+          @toggle="toggleProfile(member, $event)"
+        />
 
         <div class="member-profile-slot"></div>
       </li>
     </ul>
 
-    <Teleport :to="mobileProfileTarget ?? 'body'" :disabled="!isMobile || !mobileProfileTarget">
+    <Teleport
+      :to="mobileProfileTarget ?? 'body'"
+      :disabled="!isMobile || !mobileProfileTarget"
+    >
       <div id="member-profile">
         <Transition name="profile" @after-enter="scrollToProfile">
           <div v-if="selectedMember" class="profile-reveal">
             <div class="profile-reveal__inner">
-              <section ref="profilePanel" class="member-profile" aria-label="Профиль участника" tabindex="-1"
-                @keydown.esc="closeProfile">
+              <section
+                ref="profilePanel"
+                class="member-profile"
+                aria-label="Профиль участника"
+                tabindex="-1"
+                @keydown.esc="closeProfile"
+              >
                 <div class="member-profile__text">
                   <div class="member-profile__top">
                     <span>ТОП ИТ / ТПУ</span>
-                    <button type="button" @click="closeProfile">Свернуть ×</button>
+                    <button type="button" @click="closeProfile">
+                      Свернуть ×
+                    </button>
                   </div>
 
                   <h3>{{ selectedMember.name }}</h3>
@@ -100,26 +105,50 @@ function toggleFromCard(event: MouseEvent) {
                   <p>{{ selectedMember.role }}</p>
 
                   <h4>Навыки</h4>
-                  <p>{{ selectedMember.skills.join(' · ') }}</p>
+                  <p>{{ selectedMember.skills.join(" · ") }}</p>
 
                   <h4>Контакты</h4>
                   <div class="member-profile__links">
-                    <a v-for="contact in selectedMember.contact" :key="contact.href" :href="contact.href">
+                    <a
+                      v-for="contact in selectedMember.contact"
+                      :key="contact.href"
+                      :href="contact.href"
+                    >
                       {{ contact.label }}
                     </a>
                   </div>
                 </div>
 
-                <img :src="selectedMember.profileSrc" alt="" width="818" height="730">
+                <img
+                  :src="selectedMember.profileSrc"
+                  alt=""
+                  width="818"
+                  height="730"
+                />
 
-                <section class="member-profile__projects" aria-labelledby="member-projects-title">
+                <section
+                  class="member-profile__projects"
+                  aria-labelledby="member-projects-title"
+                >
                   <h4 id="member-projects-title">Мои проекты</h4>
 
-                  <a class="member-profile__project" href="#pingwin-project">
-                    <img src="/images/projects/pingwin-project-cover.png" alt="" width="688" height="264">
-                    <strong>Сайт PingWin</strong>
-                    <span>Открыть проект →</span>
-                  </a>
+                  <div class="member-profile__project-list">
+                    <a
+                      v-for="project in selectedMember.projects"
+                      :key="project.id"
+                      class="member-profile__project"
+                      :href="`#${project.id}`"
+                    >
+                      <strong>{{ project.title }}</strong>
+                      <img
+                        :src="project.cover.src"
+                        :alt="project.cover.alt"
+                        width="400"
+                        height="300"
+                      />
+                      <span>Открыть проект →</span>
+                    </a>
+                  </div>
                 </section>
               </section>
             </div>
@@ -151,7 +180,7 @@ function toggleFromCard(event: MouseEvent) {
   list-style: none;
 }
 
-.team-list>li {
+.team-list > li {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -266,7 +295,7 @@ function toggleFromCard(event: MouseEvent) {
   display: grid;
   gap: 0.5rem;
   box-sizing: border-box;
-  width: min(100%, 20rem);
+  min-width: 0;
   padding: 0.75rem;
   border: 1px solid #d1dac6;
   border-radius: 0.75rem;
@@ -274,12 +303,17 @@ function toggleFromCard(event: MouseEvent) {
   text-decoration: none;
 }
 
+.member-profile__project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
 .member-profile__project:hover strong {
   text-decoration: underline;
 }
 
 @media (max-width: 700px) {
-
   .team-list,
   .member-profile {
     grid-template-columns: 1fr;
@@ -295,7 +329,6 @@ function toggleFromCard(event: MouseEvent) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-
   .profile-enter-active,
   .profile-leave-active {
     transition:
@@ -303,8 +336,8 @@ function toggleFromCard(event: MouseEvent) {
       opacity 200ms cubic-bezier(0.33, 1, 0.68, 1);
   }
 
-  .profile-enter-active>.profile-reveal__inner,
-  .profile-leave-active>.profile-reveal__inner {
+  .profile-enter-active > .profile-reveal__inner,
+  .profile-leave-active > .profile-reveal__inner {
     overflow: hidden;
   }
 
