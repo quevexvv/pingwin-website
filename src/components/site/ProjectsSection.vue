@@ -42,7 +42,7 @@ async function toggleProject(project: PersonalProject, event: MouseEvent) {
                     <p>Сайт-визитка команды для хакатона «Волга.ТОП».</p>
                     <p>Vue · TypeScript · GitVerse</p>
                     <a class="project-card__link" href="https://gitverse.ru/quevexvv/pingwin-website">
-                        Исходный код ↗
+                        Исходный код
                     </a>
                 </div>
 
@@ -103,7 +103,7 @@ async function toggleProject(project: PersonalProject, event: MouseEvent) {
 
                     <span class="personal-project__action">
                         {{ selectedProject?.id === project.id ? 'Свернуть' : 'Подробнее' }}
-                        <span aria-hidden="true">{{ selectedProject?.id === project.id ? '↑' : '↓' }}</span>
+                        
                     </span>
                 </button>
             </div>
@@ -121,7 +121,7 @@ async function toggleProject(project: PersonalProject, event: MouseEvent) {
                                         <p>{{ memberNames.get(selectedProject.memberId) }}</p>
                                     </div>
 
-                                    <button type="button" @click="closeProject">Свернуть ↑</button>
+                                    <button type="button" @click="closeProject">Свернуть</button>
                                 </header>
 
                                 <div class="project-panel__body">

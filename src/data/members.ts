@@ -1,3 +1,4 @@
+/// <reference path="../env.d.ts" />
 export interface Member {
   id: string;
   shortRole: string

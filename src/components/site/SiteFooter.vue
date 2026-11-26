@@ -24,7 +24,7 @@
         target="_blank"
         rel="noopener"
       >
-        Репозиторий на GitVerse <span aria-hidden="true">↗</span>
+        Репозиторий на GitVerse <span aria-hidden="true"></span>
       </a>
 
       <p>PingWin / Томск</p>
