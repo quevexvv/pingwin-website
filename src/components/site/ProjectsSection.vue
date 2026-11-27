@@ -91,14 +91,16 @@ async function toggleProject(project: Project, event: MouseEvent) {
           <h4>{{ project.title }}</h4>
           <p>{{ project.summary }}</p>
           <p>{{ project.technologies.join(" · ") }}</p>
-          <a
-            v-for="link in project.links"
-            :key="link.href"
-            class="project-card__link"
-            :href="link.href"
-          >
-            {{ link.label }}
-          </a>
+          <div class="project-links">
+            <a
+              v-for="link in project.links"
+              :key="link.href"
+              class="project-card__link"
+              :href="link.href"
+            >
+              {{ link.label }}
+            </a>
+          </div>
         </div>
 
         <img
@@ -131,7 +133,9 @@ async function toggleProject(project: Project, event: MouseEvent) {
             v-for="contributor in project.contributors"
             :key="contributor.memberId"
           >
-            <strong>{{ memberNames.get(contributor.memberId) }}</strong>
+            <strong>
+              {{ contributor.name ?? memberNames.get(contributor.memberId) }}
+            </strong>
             · {{ contributor.contribution }}
           </li>
         </ul>
@@ -159,13 +163,21 @@ async function toggleProject(project: Project, event: MouseEvent) {
             aria-controls="personal-project-panel"
             @click="toggleProject(project, $event)"
           >
-            <span class="personal-project__cover" aria-hidden="true">
-              <span class="personal-project__preview"></span>
+            <span class="personal-project__cover">
+              <img
+                :src="project.cover.src"
+                alt=""
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
             </span>
 
             <span class="personal-project__text">
               <strong>{{ project.title }}</strong>
               <span>{{ memberNames.get(project.contributors[0].memberId) }}</span>
+              <span class="personal-project__summary">{{ project.summary }}</span>
             </span>
 
             <span class="personal-project__action">
@@ -208,9 +220,32 @@ async function toggleProject(project: Project, event: MouseEvent) {
                     <button type="button" @click="closeProject">Свернуть</button>
                   </header>
                   <div class="project-panel__body">
-                    <p>{{ selectedProject.summary }}</p>
-                    <p>{{ selectedProject.technologies.join(" · ") }}</p>
-                    <dl class="project-card__facts">
+                    <div class="project-panel__intro">
+                      <div class="project-panel__details">
+                        <p class="project-panel__summary">{{ selectedProject.summary }}</p>
+                        <ul class="project-panel__technologies" aria-label="Технологии">
+                          <li
+                            v-for="technology in selectedProject.technologies"
+                            :key="technology"
+                          >
+                            {{ technology }}
+                          </li>
+                        </ul>
+                        <p class="project-panel__contribution">
+                          <strong>Вклад</strong>
+                          {{ selectedProject.contributors[0].contribution }}
+                        </p>
+                      </div>
+
+                      <img
+                        :src="selectedProject.cover.src"
+                        :alt="selectedProject.cover.alt"
+                        width="1200"
+                        height="675"
+                        decoding="async"
+                      />
+                    </div>
+                    <dl class="project-card__facts project-panel__story">
                       <div>
                         <dt>Задача</dt>
                         <dd>{{ selectedProject.story.task }}</dd>
@@ -224,14 +259,16 @@ async function toggleProject(project: Project, event: MouseEvent) {
                         <dd>{{ selectedProject.story.result }}</dd>
                       </div>
                     </dl>
-                    <a
-                      v-for="link in selectedProject.links"
-                      :key="link.href"
-                      class="project-card__link"
-                      :href="link.href"
-                    >
-                      {{ link.label }}
-                    </a>
+                    <div class="project-links project-panel__links">
+                      <a
+                        v-for="link in selectedProject.links"
+                        :key="link.href"
+                        class="project-card__link"
+                        :href="link.href"
+                      >
+                        {{ link.label }}
+                      </a>
+                    </div>
                   </div>
                 </section>
               </div>
@@ -284,11 +321,18 @@ async function toggleProject(project: Project, event: MouseEvent) {
   margin: 0.5rem 0;
 }
 
-.project-card__intro img {
+.project-card__intro img,
+.project-panel__intro img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 0.75rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .project-card__link {
@@ -410,25 +454,17 @@ async function toggleProject(project: Project, event: MouseEvent) {
 }
 
 .personal-project__cover {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3.7 / 1;
+  display: block;
+  padding: 0.375rem;
   border-radius: 0.75rem;
   background: var(--cover);
 }
 
-.personal-project__preview {
-  width: 63%;
-  height: 62%;
-  border: 1px solid var(--panel-border);
-  border-radius: 0.4rem;
-  background:
-    radial-gradient(circle, #ffb17d 2px, transparent 2.5px) 0.4rem 0.25rem /
-      0.5rem 0.5rem no-repeat,
-    radial-gradient(circle, var(--accent) 2px, transparent 2.5px) 0.95rem
-      0.25rem / 0.5rem 0.5rem no-repeat,
-    linear-gradient(#cfd7c5, #cfd7c5) 0 28% / 100% 1px no-repeat,
-    #fcfbee;
+.personal-project__cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
 }
 
 .personal-project__text {
@@ -439,6 +475,11 @@ async function toggleProject(project: Project, event: MouseEvent) {
 
 .personal-project__text > span {
   font-size: 0.875rem;
+}
+
+.personal-project__summary {
+  margin-top: 0.25rem;
+  line-height: 1.45;
 }
 
 .personal-project__action {
@@ -471,10 +512,11 @@ async function toggleProject(project: Project, event: MouseEvent) {
 .project-panel__header {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 7rem;
+  gap: 0.75rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--panel-border);
 }
 
 .project-panel__header h4 {
@@ -482,13 +524,12 @@ async function toggleProject(project: Project, event: MouseEvent) {
   font-size: clamp(1.25rem, 3vw, 1.75rem);
 }
 
-.project-panel__header p,
-.project-panel__body p {
+.project-panel__header p {
   margin: 0;
+  color: #42564d;
 }
 
 .project-panel__header button {
-  min-width: 9rem;
   padding: 0.65rem 1rem;
   border: 1px solid var(--panel-border);
   border-radius: 0.5rem;
@@ -500,11 +541,100 @@ async function toggleProject(project: Project, event: MouseEvent) {
 }
 
 .project-panel__body {
+  display: grid;
+  gap: 1rem;
   margin-top: 1rem;
-  padding: 1rem;
+}
+
+.project-panel__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: start;
+  gap: 1rem;
+}
+
+.project-panel__details {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: clamp(0.875rem, 2vw, 1.25rem);
   border: 1px solid var(--panel-border);
-  border-radius: 0.5rem;
-  background: #fff;
+  border-radius: 0.75rem;
+  background: #fcfdfb;
+}
+
+.project-panel__summary {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.project-panel__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-panel__technologies li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.project-panel__contribution {
+  margin: auto 0 0;
+  padding: 0.65rem 0.8rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.4rem;
+  background: var(--panel);
+  line-height: 1.45;
+}
+
+.project-panel__contribution strong {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: 0.875rem;
+}
+
+.project-panel__intro img {
+  box-sizing: border-box;
+  border: 1px solid var(--panel-border);
+}
+
+.project-panel__story {
+  margin: 0;
+  gap: 1rem;
+}
+
+.project-panel__story > div {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.75rem;
+  background: #fcfdfb;
+}
+
+.project-panel__story dt {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--panel-border);
+  font-weight: 800;
+}
+
+.project-panel__links .project-card__link {
+  margin-top: 0;
+  border: 1px solid transparent;
+}
+
+.project-panel__links .project-card__link + .project-card__link {
+  border-color: var(--accent);
+  background: #fcfdfb;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -529,22 +659,13 @@ async function toggleProject(project: Project, event: MouseEvent) {
 
 @media (max-width: 700px) {
   .project-card__intro,
-  .personal-projects__grid {
+  .personal-projects__grid,
+  .project-panel__intro {
     grid-template-columns: 1fr;
-  }
-
-  .project-panel__header {
-    min-height: 0;
   }
 }
 .project-card + .project-card {
   margin-top: 1rem;
 }
 
-.project-card__placeholder {
-  aspect-ratio: 688 / 264;
-  border: 1px solid #cfd7c5;
-  border-radius: 0.75rem;
-  background: #d6e7cf;
-}
 </style>

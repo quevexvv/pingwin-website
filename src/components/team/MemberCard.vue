@@ -7,15 +7,11 @@ const emit = defineEmits<{ toggle: [event: MouseEvent] }>();
 </script>
 
 <template>
-  <button
-    type="button"
-    class="member-card"
-    :data-member="member.id"
-    :aria-expanded="expanded"
-    aria-controls="member-profile"
-    @click="emit('toggle', $event)"
-  >
-    <span class="member-card__swatch" aria-hidden="true"></span>
+  <button type="button" class="member-card" :data-member="member.id" :aria-expanded="expanded"
+    aria-controls="member-profile" @click="emit('toggle', $event)">
+    <span class="member-card__swatch">
+      <img :src="member.avatarSrc" alt="" width="56" height="56" />
+    </span>
 
     <span class="member-card__text">
       <strong>{{ member.name }}</strong>
@@ -49,21 +45,44 @@ const emit = defineEmits<{ toggle: [event: MouseEvent] }>();
   cursor: pointer;
 }
 
+.member-card[data-member="vadim"] {
+  --avatar-position: 50% 30%;
+  --avatar-scale: 2.2;
+}
+
 .member-card[data-member="masha"] {
+  --avatar-position: 23% 50%;
+  --avatar-scale: 1.2;
+  --avatar-origin: center top;
   --member-accent: #ffdec7;
   --member-border: #efddc8;
 }
 
 .member-card[data-member="vlad"] {
+  --avatar-position: 50% 63%;
+  --avatar-scale: 1.9;
   --member-accent: #bbdc83;
   --member-border: #cddda9;
 }
 
 .member-card__swatch {
+  position: relative;
   width: clamp(2.75rem, 9vw, 3.5rem);
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 0.625rem;
   background: var(--member-accent);
+}
+
+.member-card__swatch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--avatar-position, center);
+  transform: scale(var(--avatar-scale, 1));
+  transform-origin: var(--avatar-origin, center);
 }
 
 .member-card__text {
@@ -77,7 +96,7 @@ const emit = defineEmits<{ toggle: [event: MouseEvent] }>();
   line-height: 1.2;
 }
 
-.member-card__text > span {
+.member-card__text>span {
   color: #426357;
   font-size: 0.875rem;
   line-height: 1.4;
